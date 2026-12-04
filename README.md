@@ -3,7 +3,7 @@
 Deskripsi: DOM-based Cross-Site Scripting (XSS) adalah kerentanan di sisi klien yang terjadi ketika aplikasi web memproses data tidak tepercaya di dalam Document Object Model (DOM) peramban tanpa validasi atau sanitasi yang tepat. Berbeda dengan kerentanan XSS tradisional yang dieksekusi di server, DOM-based XSS memanfaatkan kode JavaScript sisi klien yang secara dinamis menulis data yang dapat dikendalikan pengguna ke halaman. Penyerang dapat menyuntikkan skrip berbahaya melalui parameter URL, fragmen hash, atau sumber sisi klien lainnya yang diproses oleh kode JavaScript rentan, sehingga menyebabkan peramban mengeksekusi kode arbitrer dalam konteks sesi korban.
 
 OWASP-Juice-Shop-XSS
-Temuan kerentanan DOM-based Cross-Site Scripting (DOM XSS), tingkat keparahan, catatan rekognisi, penilaian dampak, remediasi, dan referensi OWASP Top 10 pada OWASP Juice Shop ([http://192.168.1.20:3000](http://192.168.1.20:3000)) menggunakan Firefox dan Burp Suite Professional.
+Temuan kerentanan DOM-based Cross-Site Scripting (DOM XSS), tingkat keparahan, catatan rekognisi, penilaian dampak, remediasi, dan referensi standar pada OWASP Juice Shop ([http://192.168.1.20:3000](http://192.168.1.20:3000)) menggunakan Firefox dan Burp Suite Professional.
 
 Ringkasan Temuan
 
@@ -24,7 +24,6 @@ Ringkasan Temuan
 * Low: Kerentanan dengan dampak kecil atau bersifat informasional maupun kelemahan minor yang sulit dimanfaatkan secara mandiri tanpa kerentanan pendukung lain.
 
 Kesimpulan Tingkat Keparahan Temuan: Bug DOM-based Cross-Site Scripting (DOM XSS) pada temuan ini diklasifikasikan sebagai Medium karena eksekusi JavaScript terjadi di sisi klien melalui rute pencarian dan memerlukan interaksi korban membuka tautan berisi payload, dengan dampak yang bergantung pada konteks sesi serta kontrol keamanan aplikasi.
-
 
 ## Catatan Teknis dan Rekognisi
 
@@ -48,7 +47,7 @@ Kesimpulan Tingkat Keparahan Temuan: Bug DOM-based Cross-Site Scripting (DOM XSS
 
 ## Log Bukti
 
-* Screenshot_2026-12-04_08_48_39_2.png: Tampilan pencarian awal pada OWASP Juice Shop ([http://192.168.1.20:3000/#/search?q=xss](https://www.google.com/search?q=http://192.168.1.20:3000/%23/search%3Fq%3Dxss)) di peramban Firefox.
+* Screenshot_2026-12-04_08_48_39_2.png: Tampilan pencarian awal pada OWASP Juice Shop ([http://192.168.1.20:3000/#/search?q=xss](http://192.168.1.20:3000/#/search?q=xss)) di peramban Firefox.
 
 
 * Screenshot_2026-12-04_08_48_46_2.png: Tab Logger pada Burp Suite Professional yang mencatat permintaan dan respons HTTP 200 terhadap 192.168.1.20 beserta header Access-Control-Allow-Origin dan X-Recruiting.
@@ -69,15 +68,13 @@ Kesimpulan Tingkat Keparahan Temuan: Bug DOM-based Cross-Site Scripting (DOM XSS
 * Screenshot_2026-12-04_08_49_35_2.png: Dialog Show response in browser pada hasil Intruder untuk payload .
 
 
-* Screenshot_2026-12-04_08_49_48_2.png: Tampilan Firefox yang merender payload XSS pada [http://192.168.1.20:3000/#/search?q=](https://www.google.com/search?q=http://192.168.1.20:3000/%23/search%3Fq%3D)<img src%3D"x" onerror%3D"alert('XSS')"> dan memicu kemunculan popup alert XSS.
-
-
+* Screenshot_2026-12-04_08_49_48_2.png: Tampilan Firefox yang merender payload XSS pada [http://192.168.1.20:3000/#/search?q=](http://192.168.1.20:3000/#/search?q=) dengan payload  dan memicu kemunculan popup alert XSS.
 
 ## Referensi
 
 * Status CVE: Tidak Berlaku (Tidak ada ID CVE yang ditetapkan karena OWASP Juice Shop adalah aplikasi pelatihan yang sengaja dibuat rentan, sehingga temuan dipetakan ke klasifikasi kerentanan standar dibandingkan CVE perangkat lunak tertentu)
-* OWASP Top 10:2021 - A03:2021 Injection ([https://owasp.org/Top10/A03_2021-Injection/](https://owasp.org/Top10/A03_2021-Injection/))
-* OWASP Top 10:2017 - A7:2017 Cross-Site Scripting (XSS)
-* CWE-79: Improper Neutralization of Input During Web Page Generation (Cross-site Scripting)
-* OWASP Web Security Testing Guide: Testing for DOM-based Cross Site Scripting
-* Dokumentasi OWASP Juice Shop: [https://pwning.owasp-juice.shop/](https://pwning.owasp-juice.shop/)
+* CWE-79: Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) ([https://cwe.mitre.org/data/definitions/79.html](https://cwe.mitre.org/data/definitions/79.html))
+* OWASP DOM Based XSS Prevention Cheat Sheet ([https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html](https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html))
+* OWASP Web Security Testing Guide: Testing for DOM-based Cross Site Scripting ([https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/01-Testing_for_DOM-based_Cross_Site_Scripting](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/01-Testing_for_DOM-based_Cross_Site_Scripting))
+* OWASP Top 10:2021 - A03:2021 Injection (Mencakup CWE-79 Cross-site Scripting) ([https://owasp.org/Top10/A03_2021-Injection/](https://owasp.org/Top10/A03_2021-Injection/))
+* Dokumentasi OWASP Juice Shop ([https://pwning.owasp-juice.shop/](https://pwning.owasp-juice.shop/))
